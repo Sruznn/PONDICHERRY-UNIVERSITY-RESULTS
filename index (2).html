@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pondicherry University - Examination Results Portal | Samarth eGov</title>
+    <!-- Bootstrap 4.6 CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <!-- Google Fonts: Roboto & Noto Serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script>
+        function handleLogoFallback(imgElement) {
+            if (!imgElement || imgElement.dataset.fallbackApplied) return;
+            imgElement.dataset.fallbackApplied = 'true';
+            const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+                <circle cx="150" cy="150" r="144" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+                <circle cx="150" cy="150" r="102" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+                <defs>
+                    <path id="topArc" d="M 38,150 A 112,112 0 1,1 262,150"/>
+                    <path id="botLeftArc" d="M 36,165 A 116,116 0 0,0 112,258"/>
+                    <path id="botRightArc" d="M 142,264 A 116,116 0 0,0 264,160"/>
+                </defs>
+                <text font-family="Arial, sans-serif" font-weight="800" font-size="23" fill="#111111" letter-spacing="2">
+                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">PONDICHERRY UNIVERSITY</textPath>
+                </text>
+                <text font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#111111">
+                    <textPath href="#botLeftArc" startOffset="50%" text-anchor="middle">ஒளி பரவ</textPath>
+                </text>
+                <text font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#111111" letter-spacing="1">
+                    <textPath href="#botRightArc" startOffset="50%" text-anchor="middle">VERS LA LUMIÈRE</textPath>
+                </text>
+                <circle cx="33" cy="166" r="5" fill="#111111"/>
+                <circle cx="116" cy="260" r="5" fill="#111111"/>
+                <circle cx="267" cy="166" r="5" fill="#111111"/>
+                <clipPath id="innerCircle"><circle cx="150" cy="150" r="100"/></clipPath>
+                <g clip-path="url(#innerCircle)">
+                    <rect x="45" y="160" width="210" height="6" fill="#0077c8"/>
+                    <rect x="45" y="172" width="210" height="6" fill="#0077c8"/>
+                    <rect x="45" y="184" width="210" height="6" fill="#0077c8"/>
+                    <rect x="45" y="196" width="210" height="6" fill="#0077c8"/>
+                    <rect x="45" y="208" width="210" height="6" fill="#0077c8"/>
+                </g>
+                <polygon points="150,56 156,82 174,60 168,86 196,72 178,94 214,92 184,106 222,118 184,116 208,140 176,124 188,150 164,128 164,152 150,130 136,152 136,128 112,150 124,124 92,140 116,116 78,118 116,106 86,92 122,94 104,72 132,86 126,60 144,82" fill="#ffeb00" stroke="#e51c23" stroke-width="2.2"/>
+                <g fill="#ffffff" stroke="#e51c23" stroke-width="2.5">
+                    <path d="M150,145 C138,162 138,185 150,198 C162,185 162,162 150,145 Z"/>
+                    <path d="M135,154 C122,168 124,188 142,198 C142,182 140,168 135,154 Z"/>
+                    <path d="M165,154 C178,168 176,188 158,198 C158,182 160,168 165,154 Z"/>
+                    <path d="M118,166 C108,178 114,195 136,200 C130,188 125,176 118,166 Z"/>
+                    <path d="M182,166 C192,178 186,195 164,200 C170,188 175,176 182,166 Z"/>
+                </g>
+                <text x="150" y="232" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13.5" fill="#111111">तमसो मा ज्योतिर्गमय</text>
+            </svg>`;
+            imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgMarkup);
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary-blue: #4285f4;
+            --primary-blue-hover: #3367d6;
+            --pu-navy: #1b365d;
+            --success-green: #34a853;
+            --danger-red: #ea4335;
+            --bg-splash: #eeeeee;
+            --text-main: #404040;
+        }
+
+        body.be-splash-screen {
+            background-color: var(--bg-splash);
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .be-top-header.nav-head {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e3e3e3;
+            min-height: 54px;
+            padding: 6px 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            z-index: 1030;
+        }
+
+        .navbar-brand-wrap {
+            display: flex;
+            align-items: center;
+            text-decoration: none !important;
+        }
+
+        .nav-pu-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .uni-brand-title {
+            color: #1b365d;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+
+        .uni-brand-sub {
+            font-size: 11px;
+            color: #666666;
+            font-weight: 500;
+            display: block;
+        }
+
+        .badge-results-portal {
+            background-color: #e8f0fe;
+            color: #1967d2;
+            border: 1px solid #d2e3fc;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-left: 12px;
+        }
+
+        .nav-quick-link {
+            color: #444444;
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 3px;
+            text-decoration: none !important;
+            transition: all 0.15s ease;
+        }
+
+        .nav-quick-link:hover {
+            background-color: #f4f6f9;
+            color: var(--primary-blue);
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            padding-top: 76px;
+            padding-bottom: 30px;
+        }
+
+        .card.card-border-color {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+            margin-bottom: 22px;
+        }
+
+        .card.card-border-color-primary {
+            border-top: 3px solid var(--primary-blue);
+        }
+
+        .card.card-border-color-success {
+            border-top: 3px solid var(--success-green);
+        }
+
+        .card-header-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            padding: 16px 22px;
+        }
+
+        .card-header-custom h5 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2b333e;
+        }
+
+        .control-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #4a4a4a;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            height: 38px;
+            font-size: 13px;
+            border: 1px solid #d5d8de;
+            border-radius: 3px;
+            color: #333333;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.15rem rgba(66, 133, 244, 0.18);
+        }
+
+        .captcha-box {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: 1px dashed #94a3b8;
+            border-radius: 3px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #1e293b;
+            user-select: none;
+            padding: 0 12px;
+        }
+
+        .sample-pill {
+            cursor: pointer;
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 3px;
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #1a73e8;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            margin: 2px 4px 2px 0;
+        }
+
+        .sample-pill:hover {
+            background-color: #e8f0fe;
+            border-color: #1a73e8;
+        }
+
+        .ticker-bar {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid var(--success-green);
+            border-radius: 3px;
+            padding: 8px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .ticker-label {
+            background-color: var(--success-green);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin-right: 12px;
+        }
+
+        .samarth-toast-container {
+            position: fixed;
+            top: 64px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 350px;
+        }
+
+        .samarth-toast {
+            background: #ffffff;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 3px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            animation: slideIn 0.25s ease-out;
+        }
+
+        .samarth-toast.toast-success { border-left-color: var(--success-green); }
+        .samarth-toast.toast-error { border-left-color: var(--danger-red); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .footer.page-footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12.5px;
+            color: #666666;
+            border-top: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        @media (max-width: 767.98px) {
+            .badge-results-portal { display: none; }
+        }
+    </style>
+</head>
+<body class="be-splash-screen">
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="samarth-toast-container" aria-live="polite"></div>
+
+    <!-- Top Fixed Navigation Bar -->
+    <nav class="navbar navbar-expand fixed-top be-top-header nav-head">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <a href="#top" class="navbar-brand-wrap" onclick="resetToSearch(); return false;">
+                    <img src="./PU_Logo-BG-White.png" alt="Pondicherry University Logo" class="nav-pu-logo" onerror="handleLogoFallback(this)">
+                    <div>
+                        <span class="uni-brand-title">Pondicherry University</span>
+                        <span class="uni-brand-sub">A Central University • Kalapet, Puducherry</span>
+                    </div>
+                </a>
+                <span class="badge-results-portal d-none d-sm-inline-block">
+                    <i class="bi bi-award-fill mr-1"></i>Examination Results Portal
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <a href="#searchCardSection" class="nav-quick-link d-none d-md-inline-block" onclick="showPortalNotice('Redirecting to Samarth Student Portal Login...', 'info'); return false;">
+                    <i class="bi bi-box-arrow-in-right mr-1"></i>Student Login
+                </a>
+                <a href="#recentResultsSection" class="nav-quick-link">
+                    <i class="bi bi-megaphone mr-1"></i>Public Notices
+                </a>
+                <a href="#revalInfo" class="nav-quick-link" data-toggle="modal" data-target="#revalInfoModal">
+                    <i class="bi bi-info-circle mr-1"></i>Revaluation Info
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="main-content container">
+
+        <!-- Latest Results Notification Ticker -->
+        <div class="ticker-bar">
+            <span class="ticker-label"><i class="bi bi-lightning-fill mr-1"></i>Latest</span>
+            <marquee behavior="scroll" direction="left" scrollamount="4" onmouseover="this.stop();" onmouseout="this.start();" style="font-size: 12.5px; color: #333;">
+                <strong>Nov / Dec 2026 End Semester Examination Results Published:</strong> B.Sc. (Honours with Research) Mathematics • B.Sc. (Honours) Statistics • B.Sc. (Honours) Physics • B.Sc. (Honours) Chemistry • B.Sc. (Honours) Applied Geology • B.Sc. Psychology • B.Sc. (Honours) Life Sciences • B.Sc. Bioinformatics • Last date to apply for Revaluation is <strong>18 Dec 2026</strong>.
+            </marquee>
+        </div>
+
+        <!-- 1. Search & Verification Card -->
+        <div id="searchCardSection" class="card card-border-color card-border-color-primary">
+            <div class="card-header-custom d-flex flex-wrap justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="./PU_Logo-BG-White.png" alt="PU Seal" style="width: 44px; height: 44px; object-fit: contain; margin-right: 12px;" onerror="handleLogoFallback(this)">
+                    <div>
+                        <h5><i class="bi bi-search text-primary mr-2"></i>Student Examination Result Verification</h5>
+                        <small class="text-muted">Select your B.Sc. Programme, enter your University Enrolment / Register Number and Date of Birth to view your Result.</small>
+                    </div>
+                </div>
+                <div class="mt-2 mt-md-0">
+                    <span class="badge badge-light border text-muted px-2 py-1">Samarth eGov Exam Wing</span>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <!-- Quick Sample Profiles Bar -->
+                <div class="mb-3 p-2 rounded" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                    <span class="small font-weight-bold text-secondary mr-2"><i class="bi bi-lightning-charge-fill text-warning mr-1"></i>Quick Test Sample Profiles:</span>
+                    <button type="button" class="sample-pill" onclick="fillSampleProfile('24BSMT012', '2006-05-14', 'B.Sc. (Honours with Research) Mathematics', 'Nov / Dec 2026 - End Semester Examinations')">
+                        <i class="bi bi-person-check mr-1"></i>24BSMT012 (Mathematics)
+                    </button>
+                    <button type="button" class="sample-pill" onclick="fillSampleProfile('24BSPH019', '2006-11-22', 'B.Sc. (Honours) Physics', 'Nov / Dec 2026 - End Semester Examinations')">
+                        <i class="bi bi-person-check mr-1"></i>24BSPH019 (Physics)
+                    </button>
+                    <button type="button" class="sample-pill" onclick="fillSampleProfile('24BSBI008', '2006-08-09', 'B.Sc. Bioinformatics', 'Nov / Dec 2026 - End Semester Examinations')">
+                        <i class="bi bi-person-check mr-1"></i>24BSBI008 (Bioinformatics)
+                    </button>
+                </div>
+
+                <form id="resultSearchForm" novalidate>
+                    <div class="row">
+                        <!-- Programme / Group Dropdown -->
+                        <div class="col-md-4 col-sm-12 form-group">
+                            <label class="control-label" for="programmeSelect">Programme / Group <span class="text-danger">*</span></label>
+                            <select class="form-control" id="programmeSelect" required>
+                                <option value="B.Sc. (Honours with Research) Mathematics">Mathematics: B.Sc. (Honours with Research) Mathematics</option>
+                                <option value="B.Sc. (Honours) Statistics">Statistics: B.Sc. (Honours) Statistics</option>
+                                <option value="B.Sc. (Honours) Physics">Physics: B.Sc. (Honours) Physics</option>
+                                <option value="B.Sc. (Honours) Chemistry">Chemistry: B.Sc. (Honours) Chemistry</option>
+                                <option value="B.Sc. (Honours) Applied Geology">Earth Sciences: B.Sc. (Honours) Applied Geology</option>
+                                <option value="B.Sc. Psychology">Applied Psychology: B.Sc. Psychology</option>
+                                <option value="B.Sc. (Honours) Life Sciences">Biochemistry &amp; Molecular Biology: B.Sc. (Honours) Life Sciences</option>
+                                <option value="B.Sc. Bioinformatics">Bioinformatics: B.Sc. Bioinformatics</option>
+                            </select>
+                        </div>
+
+                        <!-- Register / Enrolment Number -->
+                        <div class="col-md-4 col-sm-12 form-group">
+                            <label class="control-label" for="regNumberInput">Enrolment / Register Number <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-white"><i class="bi bi-person-badge text-primary"></i></span>
+                                </div>
+                                <input type="text" class="form-control text-uppercase" id="regNumberInput" placeholder="e.g., 24BSMT012" required>
+                            </div>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="col-md-4 col-sm-12 form-group">
+                            <label class="control-label" for="dobInput">Date of Birth <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="dobInput" required>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-end mt-1">
+                        <!-- Examination Session Dropdown -->
+                        <div class="col-md-4 col-sm-12 form-group mb-md-0">
+                            <label class="control-label" for="examSessionSelect">Semester / Examination Session <span class="text-danger">*</span></label>
+                            <select class="form-control" id="examSessionSelect" required>
+                                <option value="Nov / Dec 2026 - End Semester Examinations">Nov / Dec 2026 - End Semester Examinations</option>
+                                <option value="Apr / May 2026 - End Semester Examinations">Apr / May 2026 - End Semester Examinations</option>
+                                <option value="Nov / Dec 2025 - End Semester Examinations">Nov / Dec 2025 - End Semester Examinations</option>
+                            </select>
+                        </div>
+
+                        <!-- Security Captcha -->
+                        <div class="col-md-4 col-sm-12 form-group mb-md-0">
+                            <label class="control-label" for="captchaInput">Security Verification <span class="text-danger">*</span></label>
+                            <div class="d-flex align-items-center">
+                                <div id="captchaDisplay" class="captcha-box mr-2" title="Security Code">14 + 5 = ?</div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm mr-2" style="height: 38px; width: 38px;" onclick="generateCaptcha()" title="Refresh Captcha">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                                <input type="number" class="form-control" id="captchaInput" placeholder="Ans" style="max-width: 90px;" required>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="col-md-4 col-sm-12 text-md-right mt-3 mt-md-0">
+                            <button type="button" class="btn btn-light border mr-2" onclick="clearSearchForm()">
+                                <i class="bi bi-x-circle mr-1"></i>Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary px-4 font-weight-medium">
+                                <i class="bi bi-file-earmark-check mr-1"></i>View Result
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. Revealed Result Image Section (Hidden until valid submission) -->
+        <div id="gradeCardResultSection" style="display: none;">
+            <!-- Top Action Toolbar -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 p-3 bg-white border rounded shadow-sm">
+                <div class="mb-2 mb-md-0">
+                    <span class="badge badge-success px-2 py-1 mr-2"><i class="bi bi-check-circle-fill mr-1"></i>Result Published</span>
+                    <span class="text-muted small" id="resultStatusSubtitle">Examination Result Display</span>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-secondary btn-sm mb-1" onclick="resetToSearch()">
+                        <i class="bi bi-arrow-left mr-1"></i>Check Another Result
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Image Display Card -->
+            <div class="card card-border-color card-border-color-primary mb-4">
+                <div class="card-body text-center p-4">
+                    <img src="./PU_Logo-BG-White.png" alt="Pondicherry University Logo" style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 10px;" onerror="handleLogoFallback(this)">
+                    <h5 class="font-weight-bold text-dark mb-1" id="resImageHeader">Examination Result</h5>
+                    <p class="text-primary font-weight-bold small mb-1" id="resProgrammeHeader"></p>
+                    <p class="text-muted small mb-3" id="resImageSubHeader"></p>
+                    <div class="d-inline-block border rounded p-2 bg-light shadow-sm">
+                        <img id="revealedResultImg"
+                             src="./GettyImages-1235427438.webp"
+                             alt="Examination Result Image"
+                             class="img-fluid rounded"
+                             style="max-height: 560px; width: auto;"
+                             onerror="tryAlternateImageNames(this)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Recently Published Results & Notifications Panel -->
+        <div id="recentResultsSection" class="card card-border-color card-border-color-success">
+            <div class="card-header-custom d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-journal-check text-success mr-2"></i>Recently Published Semester Results (B.Sc. Programmes)</h5>
+                <span class="badge badge-success">Academic Year 2026-27</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="font-size: 12.5px;">
+                        <thead class="thead-light">
+                            <tr>
+                                <th style="width: 14%;">Published Date</th>
+                                <th style="width: 46%;">Programme &amp; Examination Notification</th>
+                                <th style="width: 26%;">Department / School</th>
+                                <th style="width: 14%; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-light border">04-Dec-2026</span></td>
+                                <td>
+                                    <strong>B.Sc. (Honours with Research) Mathematics &amp; B.Sc. (Honours) Statistics</strong>
+                                    <span class="badge badge-danger ml-1">NEW</span>
+                                    <div class="text-muted small">Nov / Dec 2026 End Semester Examinations</div>
+                                </td>
+                                <td>Department of Mathematics &amp; Department of Statistics</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2" onclick="selectProgrammeAndScroll('B.Sc. (Honours with Research) Mathematics')">
+                                        Select <i class="bi bi-arrow-up-short"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-light border">03-Dec-2026</span></td>
+                                <td>
+                                    <strong>B.Sc. (Honours) Physics &amp; B.Sc. (Honours) Chemistry</strong>
+                                    <span class="badge badge-danger ml-1">NEW</span>
+                                    <div class="text-muted small">Nov / Dec 2026 End Semester Examinations</div>
+                                </td>
+                                <td>Department of Physics &amp; Department of Chemistry</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2" onclick="selectProgrammeAndScroll('B.Sc. (Honours) Physics')">
+                                        Select <i class="bi bi-arrow-up-short"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-light border">01-Dec-2026</span></td>
+                                <td>
+                                    <strong>B.Sc. (Honours) Applied Geology &amp; B.Sc. Psychology</strong>
+                                    <div class="text-muted small">Nov / Dec 2026 End Semester Examinations</div>
+                                </td>
+                                <td>Department of Earth Sciences &amp; Applied Psychology</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2" onclick="selectProgrammeAndScroll('B.Sc. (Honours) Applied Geology')">
+                                        Select <i class="bi bi-arrow-up-short"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-light border">29-Nov-2026</span></td>
+                                <td>
+                                    <strong>B.Sc. (Honours) Life Sciences &amp; B.Sc. Bioinformatics</strong>
+                                    <div class="text-muted small">Nov / Dec 2026 End Semester Examinations</div>
+                                </td>
+                                <td>Biochemistry &amp; Molecular Biology / Bioinformatics</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2" onclick="selectProgrammeAndScroll('B.Sc. (Honours) Life Sciences')">
+                                        Select <i class="bi bi-arrow-up-short"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer page-footer">
+        <div>
+            &copy; 2026 <strong>Pondicherry University</strong> • Powered by <a href="https://samarth.edu.in/" target="_blank" rel="noopener noreferrer">Samarth eGov</a> (Ministry of Education, Govt. of India)
+        </div>
+    </footer>
+
+    <!-- Modal: General Revaluation Information -->
+    <div class="modal fade" id="revalInfoModal" tabindex="-1" role="dialog" aria-labelledby="revalInfoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="border-top: 3px solid #4285f4;">
+                    <h5 class="modal-title font-weight-bold" id="revalInfoLabel">Revaluation &amp; Retotalling Guidelines</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="font-size: 13px;">
+                    <ol class="pl-3 mb-0">
+                        <li class="mb-2">Revaluation is permitted only for theory courses of End Semester Examinations. Practical, Project, and Viva-Voce courses are not eligible.</li>
+                        <li class="mb-2">Students may apply for a scanned photocopy of their evaluated answer booklet (₹300 per course) and/or revaluation (₹500 per course).</li>
+                        <li>For technical queries, email <strong>coe.helpdesk@pondiuni.ac.in</strong> with your Enrolment Number.</li>
+                    </ol>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+
+    <script>
+        let currentCaptchaAnswer = 19;
+
+        // Handles case-sensitivity differences on GitHub Pages (GettyImages vs Gettyimages)
+        function tryAlternateImageNames(img) {
+            const step = parseInt(img.dataset.retryStep || '0', 10);
+            const candidates = [
+                './Gettyimages-1235427438.webp',
+                './GettyImages-1235427438.WEBP',
+                './gettyimages-1235427438.webp',
+                'https://placehold.co/800x550/1b365d/ffffff?text=Result+Image+Not+Found'
+            ];
+            if (step < candidates.length) {
+                img.dataset.retryStep = String(step + 1);
+                img.src = candidates[step];
+            }
+        }
+
+        function renderGradeCard(regNoInput, dobInput, programmeInput, sessionInput) {
+            const cleanReg = regNoInput.trim().toUpperCase();
+
+            document.getElementById('resImageHeader').textContent = `Examination Result - Register No: ${cleanReg}`;
+            document.getElementById('resProgrammeHeader').textContent = `Programme: ${programmeInput}`;
+            document.getElementById('resImageSubHeader').textContent = `${sessionInput} • DOB: ${formatDisplayDate(dobInput)}`;
+
+            const resultSection = document.getElementById('gradeCardResultSection');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showPortalNotice(`Result loaded for ${cleanReg}.`, 'success');
+        }
+
+        function showPortalNotice(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'samarth-toast ' + (type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : '');
+            toast.innerHTML = `
+                <div style="padding-right: 10px;">
+                    <strong style="display:block; font-size:12.5px; color:#1b365d;">Pondicherry University Exam Portal</strong>
+                    <span style="font-size:12px; color:#444;">${message}</span>
+                </div>
+                <button type="button" class="close" style="font-size:16px; line-height:1;" aria-label="Close">&times;</button>
+            `;
+            toast.querySelector('.close').addEventListener('click', () => toast.remove());
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentNode) toast.remove(); }, 4500);
+        }
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 15) + 4;
+            const num2 = Math.floor(Math.random() * 9) + 1;
+            currentCaptchaAnswer = num1 + num2;
+            document.getElementById('captchaDisplay').textContent = `${num1} + ${num2} = ?`;
+            document.getElementById('captchaInput').value = '';
+        }
+
+        function fillSampleProfile(regNo, dob, programme, session) {
+            document.getElementById('regNumberInput').value = regNo;
+            document.getElementById('dobInput').value = dob;
+            document.getElementById('programmeSelect').value = programme;
+            document.getElementById('examSessionSelect').value = session;
+            document.getElementById('captchaInput').value = currentCaptchaAnswer;
+            showPortalNotice(`Sample details filled for ${regNo}. Click "View Result".`, 'info');
+        }
+
+        function selectProgrammeAndScroll(programme) {
+            document.getElementById('programmeSelect').value = programme;
+            document.getElementById('searchCardSection').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('regNumberInput').focus();
+        }
+
+        function clearSearchForm() {
+            document.getElementById('resultSearchForm').reset();
+            generateCaptcha();
+        }
+
+        function resetToSearch() {
+            document.getElementById('gradeCardResultSection').style.display = 'none';
+            document.getElementById('searchCardSection').scrollIntoView({ behavior: 'smooth' });
+            generateCaptcha();
+        }
+
+        function formatDisplayDate(isoDate) {
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}-${months[parseInt(parts[1], 10) - 1]}-${parts[0]}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            generateCaptcha();
+
+            document.getElementById('resultSearchForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const regNo = document.getElementById('regNumberInput').value.trim();
+                const dob = document.getElementById('dobInput').value;
+                const programme = document.getElementById('programmeSelect').value;
+                const session = document.getElementById('examSessionSelect').value;
+                const captchaVal = parseInt(document.getElementById('captchaInput').value, 10);
+
+                if (!regNo) {
+                    showPortalNotice('Please enter your Enrolment / Register Number.', 'error');
+                    document.getElementById('regNumberInput').focus();
+                    return;
+                }
+                if (!dob) {
+                    showPortalNotice('Please select your Date of Birth.', 'error');
+                    document.getElementById('dobInput').focus();
+                    return;
+                }
+                if (isNaN(captchaVal) || captchaVal !== currentCaptchaAnswer) {
+                    showPortalNotice('Incorrect Captcha answer. Please try again.', 'error');
+                    generateCaptcha();
+                    document.getElementById('captchaInput').focus();
+                    return;
+                }
+
+                renderGradeCard(regNo, dob, programme, session);
+                generateCaptcha();
+            });
+        });
+    </script>
+</body>
+</html>
